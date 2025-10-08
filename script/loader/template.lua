@@ -6,7 +6,7 @@ local cache = { }
 
 ---Loads a module in the bundle, or fetches its cached value.
 ---@param path string The absolute path to the module
----@return any? value The return value of the module
+---@return any value The return value of the module
 local function require(path)
     local cached = cache[path]
 
@@ -27,7 +27,7 @@ end
 ---Load a resource in the bundle.
 ---@param path string The absolute path to the resource
 ---@param asString? boolean Whether the resource should be decoded as a string
----@return table<number>|string resource The resource in either its byte or string representation
+---@return number[]|string resource The resource in either its byte or string representation
 local function loadResource(path, asString)
     asString = asString == nil and false or asString
 
