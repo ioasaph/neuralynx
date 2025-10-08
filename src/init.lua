@@ -1,10 +1,12 @@
-print("Initialising Neuralynx")
+term.clear()
 
-if (true) then
-    print("Initialising...")
-    for i = 1, 5 do
-        print("Yep", i)
-    end
-end
+term.setTextColour(colours.grey)
+print(loadResource("resource/logo.txt", true))
 
-print(resources["resource/paw.txt"])
+term.setTextColour(colours.blue)
+print("\nNeuralynx\n\n")
+
+term.setTextColour(colours.lightBlue)
+
+local core = require("Core.lua")
+return core.start()
