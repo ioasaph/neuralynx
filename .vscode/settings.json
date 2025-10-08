@@ -31,7 +31,8 @@
         "printError",
         "write",
         "read",
-        "sleep"
+        "sleep",
+        "loadResource"
     ],
     "Lua.runtime.builtin": {
         "bit32": "enable",
