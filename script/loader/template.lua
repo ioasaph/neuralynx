@@ -1,28 +1,11 @@
 local base64 = _LIB("base64")
 
-local ERR_MODULE_NOT_FOUND = 'Could not find module %s'
-local ERR_MODULE_REQUIRE = 'Could not load module %s\\n%s'
-
-local resources = setmetatable({ _decoded = { }, _encoded = { } }, {
-    __index = function(self, path)
-        local resource = self._decoded[path]
-
-        if (resource == nil) then
-            local encoded = self._encoded[path]
-            if (encoded ~= nil) then
-                resource = string.char(table.unpack(base64.decode(encoded)))
-                self._decoded[path] = resource
-                self._encoded[path] = nil
-            end
-        end
-
-        return resource
-    end
-})
-
+local modules, resources
 local cache = { }
-local modules
 
+---Loads a module in the bundle, or fetches its cached value.
+---@param path string The absolute path to the module
+---@return any? value The return value of the module
 local function require(path)
     local cached = cache[path]
 
@@ -31,11 +14,29 @@ local function require(path)
     end
 
     local module = modules[path]
-    assert(module ~= nil, string.format(ERR_MODULE_NOT_FOUND, path))
+    assert(module ~= nil, string.format("Could not find module %s", path))
 
     local ok, value = pcall(module)
-    assert(ok, string.format(ERR_MODULE_REQUIRE, path, value))
+    assert(ok, string.format("Could not load module %s\n%s", path, value))
 
     cache[path] = value or true
     return value
+end
+
+---Load a resource in the bundle.
+---@param path string The absolute path to the resource
+---@param asString? boolean Whether the resource should be decoded as a string
+---@return table<number>|string resource The resource in either its byte or string representation
+local function loadResource(path, asString)
+    asString = asString == nil and false or asString
+
+    local resource = resources[path]
+    assert(resource ~= nil, string.format("Could not find resource %s", path))
+
+    resource = base64.decode(resource)
+    if (asString) then
+        resource = string.char(table.unpack(resource))
+    end
+
+    return resource
 end

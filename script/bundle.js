@@ -59,7 +59,7 @@ let source = [
     "\nmodules = {",
         ...sourceFiles.map(p => `\n\t["${getBundlePath(p)}"] = function()\n${indent(fs.readFileSync(p, { encoding: "utf-8" }).trim(), 2)}\n\tend,`),
     "\n}",
-    "\n\nresources._encoded = {",
+    "\n\nresources = {",
         ...resourceFiles.map(p => `\n\t["${getBundlePath(p)}"] = "${fs.readFileSync(p).toString("base64")}",`),
     "\n}",
     `\n\nrequire("init.lua")\n`
