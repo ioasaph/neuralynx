@@ -1,4 +1,5 @@
 local base64 = _LIB("base64")
+local class = _LIB("class")
 
 local modules, resources
 local cache = { }

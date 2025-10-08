@@ -8,7 +8,8 @@ const PATH_BUNDLE_OUT = "dist"
 
 const LOADER_TEMPLATE = fs.readFileSync("./script/loader/template.lua", { encoding: "utf-8" })
 const LOADER_LIBS = {
-    "base64": fs.readFileSync("./script/loader/base64.lua", { encoding: "utf-8" })
+    "base64": fs.readFileSync("./script/loader/base64.lua", { encoding: "utf-8" }),
+    "class": fs.readFileSync("./script/loader/class.lua", { encoding: "utf-8" })
 }
 
 const FILE_NAME = "neuralynx"
