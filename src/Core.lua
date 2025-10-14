@@ -5,8 +5,11 @@ local ModuleTrigger = require("util/Enum.lua").ModuleTrigger
 local Core = class()
 Core.TICK_IN_SECONDS = 0.05
 
+---The owner of the programme, AKA: the player who ran the script.
 Core._Owner = link.getInfo()
+---The ID of the current tick timer.
 Core._TickTimer = -1
+---Every (enabled) module group.
 Core._ModuleGroups = {
     require("module/group/GroupMovement.lua")
 }
@@ -58,6 +61,8 @@ function Core._tick()
     Core._TickTimer = os.startTimer(Core.TICK_IN_SECONDS)
 end
 
+---Parses a message into a command and executes it.
+---@param message string The raw message to parse
 function Core._parseCommand(message)
     local prefix = '.'
 
@@ -73,8 +78,8 @@ function Core._parseCommand(message)
     local command = table.remove(args, 1):lower()
 
     if (command == "module") then
-        local moduleName = (args[2] or ""):lower()
-        
+        local moduleName = (args[1] or ("")):lower()
+
         for _, group in pairs(Core._ModuleGroups) do
             for _, module in pairs(group:getModules()) do
                 if (module:getName():lower() == moduleName) then
@@ -97,8 +102,18 @@ function Core._parseCommand(message)
     end
 end
 
-function Core.sendMessage(message)
-    link.getUpgradeFunctions().chatty.sendMessageToPlayer(Core._format(string.format("&r&7%s", message)), Core._Owner.name, Core._format("&3&lNeuralynx &8-"), " >")
+---Sends the given player or the owner of the programme a private chat message.<br><br>
+---The character `&` is automatically replaced with the chat format character in the given message.<br>
+---See [Formatting codes](https://minecraft.wiki/w/Formatting_codes) on the Minecraft wiki for available formatting.
+---@param message string The message to send
+---@param playerName string? The username of the player to send the message to, or the owner by default
+function Core.sendMessage(message, playerName)
+    link.getUpgradeFunctions().chatty.sendMessageToPlayer(
+        Core._format(string.format("&r&7%s", message)),
+        playerName or Core._Owner.name,
+        Core._format("&3&lNeuralynx &8-"),
+        " >"
+    )
 end
 
 function Core._format(message)
