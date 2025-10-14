@@ -78,7 +78,7 @@ function Core._parseCommand(message)
     local command = table.remove(args, 1):lower()
 
     if (command == "module") then
-        local moduleName = (args[1] or ("")):lower()
+        local moduleName = ((args[1] == nil) and ("") or args[1])
 
         for _, group in pairs(Core._ModuleGroups) do
             for _, module in pairs(group:getModules()) do
