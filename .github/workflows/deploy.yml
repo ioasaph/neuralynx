@@ -1,0 +1,30 @@
+# https://github.com/marketplace/actions/gist-sync
+permissions:
+  contents: write
+
+on: [push]
+jobs:
+  build:
+    name: Bundle and deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+            node-version: 24
+
+      - name: Bundle source code
+        run: node script/bundle.js
+
+      - name: Update project gist
+        uses: popsiclestick/gist-sync-action@v1.2.0
+        id: sync
+        with:
+          auth: ${{ secrets.GH_GIST_TOKEN }}
+          gist_url: https://gist.github.com/ioasaph/eaf5c7e7a2a9f0ac7d2baa26ff66e63a
+          gist_title: neuralynx.min.lua
+          gist_description: ComputerCraft HUD built off the Link addon.
+          github_file: dist/neuralynx.min.lua
