@@ -9,6 +9,8 @@ SubOverlayModuleList.COLOUR_DISABLED = 0xFFFFFF
 SubOverlayModuleList.INITIAL_OFFSET_X = 10.0
 SubOverlayModuleList.INITIAL_OFFSET_Y = 10.0
 
+---@param display table The current Link overlay reference
+---@param groups table The module groups in use by the programme
 function SubOverlayModuleList:init(display, groups)
     self._display = display
     self._list = { }
@@ -21,6 +23,7 @@ function SubOverlayModuleList:init(display, groups)
         end
     end
 
+    -- TODO: Refactor into smaller methods, and implement a more user-friendly wrapper for Link HUD elements
     local width = maxLength*SubOverlayModuleList.WIDTH_PER_LETTER
     local offsetY = SubOverlayModuleList.INITIAL_OFFSET_Y
     for _, group in pairs(groups) do
@@ -48,7 +51,7 @@ end
 
 function SubOverlayModuleList:update()
     for _, entry in pairs(self._list) do
-        -- update text colour
+        -- Update text colour to match its state
         entry.params[5] = entry.module.enabled and SubOverlayModuleList.COLOUR_ENABLED or SubOverlayModuleList.COLOUR_DISABLED
         self._display.addOrUpdateTextElement(table.unpack(entry.params))
     end
