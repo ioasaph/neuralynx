@@ -17,6 +17,5 @@ return {
         "Invoke", -- Manual trigger by using a command
         "Toggle", -- Automatic trigger every tick, if it is activated
         "Event" -- Automatic trigger by given events, if it is activated
-    ),
-    ScrollDirection = createEnum("Up", "Down")
+    )
 }
